@@ -1,0 +1,9 @@
+modLoader="javafml"
+loaderVersion="[36,)"
+license="MIT"
+
+[[mods]]
+modId="leavesmod"
+version="0.1"
+displayName="Leaves Mod"
+description="Swaying leaves"
