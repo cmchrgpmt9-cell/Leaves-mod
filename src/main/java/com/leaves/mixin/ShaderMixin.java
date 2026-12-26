@@ -9,6 +9,16 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public class ShaderMixin {
     @Inject(method = "getShaderSource", at = @At("RETURN"), cancellable = true, remap = false)
     private static void leaves$wind(String path, CallbackInfoReturnable<String> cir) {
+        if (path.endsWith("chunk_gl20.f.glsl")) {
+            String line = "vec4 diffuseColor = sampleBlockTex * sampleLightTex * v_Color;";
+            cir.setReturnValue(cir.getReturnValue().replace(line, line + "\n"
+                    + "    float torch = v_LightCoord.x * v_LightCoord.x * (1.0 - 0.6 * v_LightCoord.y);\n"
+                    + "    diffuseColor.rgb *= mix(vec3(1.0), vec3(1.2, 1.0, 0.75), torch);\n"
+                    + "    float lum = dot(diffuseColor.rgb, vec3(0.299, 0.587, 0.114));\n"
+                    + "    diffuseColor.rgb = mix(vec3(lum), diffuseColor.rgb, 1.2);\n"
+                    + "    diffuseColor.rgb = (diffuseColor.rgb - 0.5) * 1.06 + 0.5;"));
+            return;
+        }
         if (!path.endsWith("chunk_gl20.v.glsl")) return;
         String src = cir.getReturnValue();
         src = src.replace("void main() {",
