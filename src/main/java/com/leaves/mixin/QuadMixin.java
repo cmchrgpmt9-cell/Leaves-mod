@@ -1,11 +1,14 @@
 package com.leaves.mixin;
 
 import me.jellysquid.mods.sodium.client.render.chunk.format.ModelVertexSink;
+import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.BushBlock;
 import net.minecraft.block.DoublePlantBlock;
 import net.minecraft.block.LeavesBlock;
 import net.minecraft.block.LilyPadBlock;
+import net.minecraft.block.SugarCaneBlock;
+import net.minecraft.block.VineBlock;
 import net.minecraft.state.properties.DoubleBlockHalf;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.IBlockDisplayReader;
@@ -19,12 +22,15 @@ public class QuadMixin {
             target = "Lme/jellysquid/mods/sodium/client/render/chunk/format/ModelVertexSink;writeQuad(FFFIFFI)V"))
     private void leaves$mark(ModelVertexSink sink, float x, float y, float z, int color, float u, float v, int light,
                              IBlockDisplayReader world, BlockState state, BlockPos pos) {
+        Block block = state.getBlock();
         int code = 0;
-        if (state.getBlock() instanceof LeavesBlock) {
+        if (block instanceof LeavesBlock || block instanceof VineBlock || block instanceof SugarCaneBlock) {
             code = 1;
-        } else if (state.getBlock() instanceof BushBlock && !(state.getBlock() instanceof LilyPadBlock)) {
+        } else if (block instanceof LilyPadBlock) {
+            code = 5;
+        } else if (block instanceof BushBlock) {
             boolean top = y > 0.5f;
-            if (state.getBlock() instanceof DoublePlantBlock) {
+            if (block instanceof DoublePlantBlock) {
                 boolean upper = state.getValue(DoublePlantBlock.HALF) == DoubleBlockHalf.UPPER;
                 if (upper) code = top ? 2 : 3;
                 else if (top) code = 3;
