@@ -1,0 +1,40 @@
+buildscript {
+    repositories {
+        maven { url = 'https://maven.minecraftforge.net' }
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'net.minecraftforge.gradle:ForgeGradle:5.1.+'
+    }
+}
+apply plugin: 'net.minecraftforge.gradle'
+apply plugin: 'java'
+
+version = '0.2'
+group = 'com.leaves'
+archivesBaseName = 'leavesmod'
+java.toolchain.languageVersion = JavaLanguageVersion.of(8)
+
+minecraft {
+    mappings channel: 'official', version: '1.16.5'
+}
+
+repositories {
+    maven { url = 'https://repo.spongepowered.org/repository/maven-public/' }
+}
+
+sourceSets {
+    stubs { java { srcDir 'stubs' } }
+}
+
+dependencies {
+    minecraft 'net.minecraftforge:forge:1.16.5-36.2.42'
+    compileOnly 'org.spongepowered:mixin:0.8.4'
+    compileOnly sourceSets.stubs.output
+}
+
+jar {
+    manifest { attributes 'MixinConfigs': 'leavesmod.mixins.json' }
+}
+
+jar.finalizedBy('reobfJar')
