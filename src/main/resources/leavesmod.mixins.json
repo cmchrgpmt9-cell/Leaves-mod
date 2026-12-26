@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "com.leaves.mixin",
+  "compatibilityLevel": "JAVA_8",
+  "client": ["QuadMixin", "ShaderMixin", "TimeMixin"],
+  "injectors": { "defaultRequire": 1 }
+}
