@@ -50,13 +50,8 @@ public class ShaderMixin {
               + "    v_Color.rgb = mix(v_Color.rgb, vec3(0.85, 0.95, 1.0), shine * 0.6);\n"
               + "    v_Color.rgb += vec3(0.25, 0.2, 0.12) * crest * shine;\n"
               + "    v_Color.rgb *= vec3(1.08, 1.0, 0.88);\n"
-              + "    v_Color.rgb *= mix(vec3(1.0), vec3(1.2, 1.0, 0.75), a_LightCoord.x * a_LightCoord.x);\n"
-              + "    float wet = u_Rain * smoothstep(0.89, 0.96, a_LightCoord.y);\n"
+              + "    float wet = u_Rain * smoothstep(0.75, 0.88, a_LightCoord.y);\n"
               + "    if (wet > 0.01) {\n"
               + "        float g = 1.0 - clamp(-pos.y / max(length(pos), 0.001), 0.0, 1.0);\n"
-              + "        g = g * g * g * step(pos.y, 0.0);\n"
-              + "        v_Color.rgb *= (1.0 - 0.22 * wet) * mix(vec3(1.0), vec3(1.25, 1.4, 1.7), g * wet);\n"
-              + "    }");
-        cir.setReturnValue(src);
-    }
-}
+              + "        g = (0.15 + 0.85 * g * g) * step(pos.y, 0.0);\n"
+              + "        v_Color.rgb *= (1.0 - 0.35 * wet) * mix(vec3(1.0), vec3(1.5
